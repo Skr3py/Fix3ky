@@ -1,7 +1,15 @@
 {
+  "creativeTab.fixiki": "Фиксики",
+  "item.fixiki.fixiphone": "Фиксифон",
   "item.fixiki.screwdriver": "Отвёртка фиксиков",
   "item.fixiki.wrench": "Гаечный ключ фиксиков",
   "item.fixiki.pomogator": "Помогатор",
   "item.fixiki.fixik_spawn_egg": "Яйцо призыва Фиксика",
-  "entity.fixiki.fixik": "Фиксик"
+  "item.fixiki.nolik_spawn_egg": "Яйцо призыва Нолика",
+  "item.fixiki.simka_spawn_egg": "Яйцо призыва Симки",
+  "item.fixiki.dedus_spawn_egg": "Яйцо призыва Дедуса",
+  "entity.fixiki.fixik": "Фиксик",
+  "entity.fixiki.nolik": "Нолик",
+  "entity.fixiki.simka": "Симка",
+  "entity.fixiki.dedus": "Дедус"
 }

@@ -15,10 +15,14 @@ import net.minecraft.world.entity.ai.goal.*;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import ru.fixiki.ModEntities;
 import ru.fixiki.ModItems;
 import ru.fixiki.item.RepairUtil;
 
-/** Фиксик: мирный помощник. Раз в 5 секунд чинит предмет в руке ближайшего игрока. */
+/**
+ * Фиксик-помощник. Раз в 5 секунд чинит предмет в руке ближайшего игрока.
+ * Симка дополнительно лечит игрока рядом.
+ */
 public class FixikEntity extends PathfinderMob {
     public FixikEntity(EntityType<? extends FixikEntity> type, Level level) {
         super(type, level);
@@ -42,12 +46,18 @@ public class FixikEntity extends PathfinderMob {
     @Override
     public void aiStep() {
         super.aiStep();
-        if (level() instanceof ServerLevel server && tickCount % 100 == 0) {
-            Player p = level().getNearestPlayer(this, 6.0);
-            if (p != null) {
-                ItemStack held = p.getMainHandItem();
-                if (RepairUtil.repair(held, 8)) {
+        if (level() instanceof ServerLevel server) {
+            if (tickCount % 100 == 0) {
+                Player p = level().getNearestPlayer(this, 6.0);
+                if (p != null && RepairUtil.repair(p.getMainHandItem(), 8)) {
                     server.sendParticles(ParticleTypes.HAPPY_VILLAGER, p.getX(), p.getY() + 1.2, p.getZ(), 6, 0.3, 0.3, 0.3, 0.0);
+                }
+            }
+            if (getType() == ModEntities.SIMKA && tickCount % 200 == 0) {
+                Player p = level().getNearestPlayer(this, 6.0);
+                if (p != null && p.getHealth() < p.getMaxHealth()) {
+                    p.heal(2.0f);
+                    server.sendParticles(ParticleTypes.HEART, p.getX(), p.getY() + 1.5, p.getZ(), 3, 0.3, 0.3, 0.3, 0.0);
                 }
             }
         }

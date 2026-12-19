@@ -1,7 +1,15 @@
 {
+  "creativeTab.fixiki": "Fixies",
+  "item.fixiki.fixiphone": "Fixiphone",
   "item.fixiki.screwdriver": "Fixie Screwdriver",
   "item.fixiki.wrench": "Fixie Wrench",
   "item.fixiki.pomogator": "Pomogator",
   "item.fixiki.fixik_spawn_egg": "Fixik Spawn Egg",
-  "entity.fixiki.fixik": "Fixik"
+  "item.fixiki.nolik_spawn_egg": "Nolik Spawn Egg",
+  "item.fixiki.simka_spawn_egg": "Simka Spawn Egg",
+  "item.fixiki.dedus_spawn_egg": "Dedus Spawn Egg",
+  "entity.fixiki.fixik": "Fixik",
+  "entity.fixiki.nolik": "Nolik",
+  "entity.fixiki.simka": "Simka",
+  "entity.fixiki.dedus": "Dedus"
 }

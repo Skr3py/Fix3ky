@@ -25,6 +25,11 @@
         },
         {
           "type": "minecraft:item",
+          "name": "fixiki:fixiphone",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
           "name": "minecraft:iron_ingot",
           "weight": 6,
           "functions": [
@@ -61,6 +66,21 @@
         {
           "type": "minecraft:item",
           "name": "fixiki:fixik_spawn_egg",
+          "weight": 2
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fixiki:nolik_spawn_egg",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fixiki:simka_spawn_egg",
+          "weight": 1
+        },
+        {
+          "type": "minecraft:item",
+          "name": "fixiki:dedus_spawn_egg",
           "weight": 1
         }
       ]

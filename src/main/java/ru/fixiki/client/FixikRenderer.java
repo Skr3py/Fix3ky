@@ -9,17 +9,18 @@ import net.minecraft.resources.Identifier;
 import ru.fixiki.FixikiMod;
 import ru.fixiki.entity.FixikEntity;
 
-/** Используем ванильную маленькую гуманоидную модель (как у детёныша зомби) со своей текстурой. */
+/** Ванильная маленькая гуманоидная модель со своей текстурой для каждого персонажа. */
 public class FixikRenderer extends HumanoidMobRenderer<FixikEntity, HumanoidRenderState, HumanoidModel<HumanoidRenderState>> {
-    private static final Identifier TEXTURE = FixikiMod.id("textures/entity/fixik.png");
+    private final Identifier texture;
 
-    public FixikRenderer(EntityRendererProvider.Context ctx) {
+    public FixikRenderer(EntityRendererProvider.Context ctx, String textureName) {
         super(ctx, new HumanoidModel<>(ctx.bakeLayer(ModelLayers.ZOMBIE_BABY)), 0.25f);
+        this.texture = FixikiMod.id("textures/entity/" + textureName + ".png");
     }
 
     @Override
     public HumanoidRenderState createRenderState() { return new HumanoidRenderState(); }
 
     @Override
-    public Identifier getTextureLocation(HumanoidRenderState state) { return TEXTURE; }
+    public Identifier getTextureLocation(HumanoidRenderState state) { return texture; }
 }
