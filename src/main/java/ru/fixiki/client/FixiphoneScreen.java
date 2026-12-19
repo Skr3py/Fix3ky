@@ -37,7 +37,7 @@ public class FixiphoneScreen extends Screen {
             path = BuiltInRegistries.BLOCK.getKey(block).getPath();
             name = block.getName().getString();
         }
-        mc.setScreen(new FixiphoneScreen(path, name));
+        mc.gui.setScreen(new FixiphoneScreen(path, name));
     }
 
     private FixiphoneScreen(String targetPath, String targetName) {
