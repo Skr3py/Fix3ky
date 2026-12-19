@@ -6,7 +6,6 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -29,7 +28,7 @@ public class PomogatorItem extends Item {
             }
             server.sendParticles(ParticleTypes.HAPPY_VILLAGER, player.getX(), player.getY() + 1, player.getZ(), 20, 0.5, 0.6, 0.5, 0.0);
             level.playSound(null, player.blockPosition(), SoundEvents.ANVIL_USE, SoundSource.PLAYERS, 0.5f, 1.2f);
-            if (fixed > 0) self.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
+            if (fixed > 0) self.hurtAndBreak(1, player, RepairUtil.slot(hand));
             player.getCooldowns().addCooldown(self, 600);
         }
         return InteractionResult.SUCCESS;

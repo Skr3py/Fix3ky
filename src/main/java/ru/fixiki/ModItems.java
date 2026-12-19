@@ -1,11 +1,9 @@
 package ru.fixiki;
 
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SpawnEggItem;
 import ru.fixiki.item.PomogatorItem;
@@ -30,11 +28,6 @@ public class ModItems {
     }
 
     public static void register() {
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.TOOLS_AND_UTILITIES).register(e -> {
-            e.accept(SCREWDRIVER);
-            e.accept(WRENCH);
-            e.accept(POMOGATOR);
-        });
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.SPAWN_EGGS).register(e -> e.accept(FIXIK_SPAWN_EGG));
+        // Предметы получаем командой /give (вкладку творческого меню добавим позже)
     }
 }
