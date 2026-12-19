@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "fixiki",
+  "version": "${version}",
+  "name": "Фиксики",
+  "description": "Фиксик-помощник, отвёртка, гаечный ключ, Помогатор и мастерская фиксиков.",
+  "authors": [
+    "You"
+  ],
+  "license": "All-Rights-Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "ru.fixiki.FixikiMod"
+    ],
+    "client": [
+      "ru.fixiki.client.FixikiClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
